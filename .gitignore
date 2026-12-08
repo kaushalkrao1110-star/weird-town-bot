@@ -1,0 +1,8 @@
+out/
+*.wav
+*.npy
+part_*.mp4
+kokoro.onnx
+voices.bin
+t2_*.jpg
+__pycache__/

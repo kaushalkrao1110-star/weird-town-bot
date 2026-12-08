@@ -2,7 +2,9 @@ import numpy as np, random, subprocess, math
 from PIL import Image, ImageDraw, ImageFont
 W,H,FPS=720,1280,24
 FB='/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
-def font(sz): return ImageFont.truetype(FB,sz)
+def font(sz):
+    try: return ImageFont.truetype(FB,sz)
+    except OSError: return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',sz)
 def caption(im,text,y,t0,t1,t,color=(255,230,40),size=66,sw=8):
     if not (t0<=t<t1): return
     al=int(255*min((t-t0)/0.25,1)*min((t1-t)/0.25,1))

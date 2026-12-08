@@ -1,143 +1,147 @@
 {
- "d100": {
-  "slots": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   6,
-   7,
-   8,
-   9,
-   10
-  ],
-  "texts": [
-   "Day one hundred. Today the mayor reads a new list. And it has YOUR name on it.",
-   "Bob is the mayor now. The whole town lines up, begging him to take their names off.",
-   "But Bob cannot delete it. Every time he crosses a name out, a new one appears.",
-   "So he runs to the clock tower. Sixty seconds.",
-   "First problem. The road is lava!",
-   "Second problem. The duck wants a bribe.",
-   "Ten seconds left. Bob hides in the same cardboard box.",
-   "Three. Two. One.",
-   "At three P M, the whole town vanishes. Again. Everyone, except Bob.",
-   "Bob never wrote the list. Comment your name. See you on Day one oh one."
-  ],
-  "disp": [
-   "Day 100. Today the mayor reads a new list. And it has YOUR name on it.",
-   "Bob is the mayor now. The whole town lines up, begging him to take their names off.",
-   "But Bob cannot delete it. Every time he crosses a name out, a new one appears.",
-   "So he runs to the clock tower. 60 seconds.",
-   "First problem. The road is lava!",
-   "Second problem. The duck wants a bribe.",
-   "10 seconds left. Bob hides in the same cardboard box.",
-   "Three. Two. One.",
-   "At 3 PM, the whole town vanishes. Again. Everyone, except Bob.",
-   "Bob never wrote the list. Comment your name. See you on Day 101."
-  ],
-  "night": false,
-  "title": "Bob Is the Mayor Now. Your Name Is on the List",
-  "description": "Day 100. Bob became mayor and found a list with YOUR name on it. 😱\nComment your name and see if you make tomorrow's video.\nFollow for Day 101.\n#shorts #animation #storytime",
-  "tags": [
-   "shorts",
-   "blocky animation",
-   "3D story",
-   "brainrot",
-   "funny",
-   "bob",
-   "storytime"
-  ],
-  "pinned": "Drop your name 👇 Day 101 is coming tonight."
- },
- "d101": {
-  "slots": [
-   5,
-   3,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10
-  ],
-  "texts": [
-   "In this town, gravity changes every hour. It is fifty-nine minutes past.",
-   "Bob has one minute to find something to hold on to.",
-   "The floor turns into a ceiling. Then the road turns into a wall.",
-   "The only thing that never floats is the giant duck.",
-   "So Bob hides inside a cardboard box. Smart? Maybe.",
-   "Three. Two. One.",
-   "At the top of the hour, the whole town floats away. Everyone, except Bob.",
-   "Now Bob is the mayor again. What would you grab first? Comment one word."
-  ],
-  "disp": [
-   "In this town, gravity changes every hour. It is 59 minutes past.",
-   "Bob has 1 minute to find something to hold on to.",
-   "The floor turns into a ceiling. Then the road turns into a wall.",
-   "The only thing that never floats is the giant duck.",
-   "So Bob hides inside a cardboard box. Smart? Maybe.",
-   "Three. Two. One.",
-   "At the top of the hour, the whole town floats away. Everyone, except Bob.",
-   "Now Bob is the mayor again. What would you grab first? Comment one word."
-  ],
-  "night": true,
-  "title": "This Town's Gravity Changes Every Hour",
-  "description": "Day 101. It's 59 minutes past the hour and gravity is about to flip again. 😱\nWhat would YOU grab first? Comment one word.\nFollow for Day 102.\n#shorts #animation #funny",
-  "tags": [
-   "shorts",
-   "blocky animation",
-   "3D story",
-   "gravity",
-   "funny",
-   "bob",
-   "storytime"
-  ],
-  "pinned": "One word: what would you grab first? 👇"
- },
- "d102": {
-  "slots": [
-   6,
-   1,
-   3,
-   6,
-   7,
-   8,
-   9,
-   10
-  ],
-  "night": false,
-  "texts": [
-   "The giant duck from Day ninety-nine just got elected mayor.",
-   "His first law: everybody must carry snacks.",
-   "Bob has no snacks. Sixty seconds to find some.",
-   "The guards check his pockets. Empty.",
-   "So Bob hides in a cardboard box. Again.",
-   "Three. Two. One.",
-   "At three P M, the duck's second law kicks in. Everyone vanishes. Except Bob.",
-   "The second law was simple. Quack. Would you vote for the duck? Comment yes or no."
-  ],
-  "disp": [
-   "The giant duck from Day 99 just got elected mayor.",
-   "His first law: everybody must carry snacks.",
-   "Bob has no snacks. 60 seconds to find some.",
-   "The guards check his pockets. Empty.",
-   "So Bob hides in a cardboard box. Again.",
-   "Three. Two. One.",
-   "At 3 PM, the duck's second law kicks in. Everyone vanishes. Except Bob.",
-   "The second law was simple. Quack. Would you vote for the duck? Comment yes or no."
-  ],
-  "title": "The Duck Is Mayor Now And Bob Has No Snacks",
-  "description": "Day 102. A giant duck won the election. His first law: bring snacks. 🦆\nYes or no, would you vote for the duck? Comment below.\nFollow for Day 103.\n#shorts #funny #animation",
-  "tags": [
-   "shorts",
-   "blocky animation",
-   "3D story",
-   "duck",
-   "funny",
-   "bob",
-   "storytime"
-  ],
-  "pinned": "Yes or no: would you vote for the duck? 🦆"
+ "order": [
+  "d100",
+  "d101",
+  "d102"
+ ],
+ "episodes": {
+  "d100": {
+   "slots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "night": false,
+   "texts": [
+    "Day one hundred. Today the mayor reads a new list. And it has YOUR name on it.",
+    "Bob is the mayor now. The whole town lines up, begging him to take their names off.",
+    "But Bob cannot delete it. Every time he crosses a name out, a new one appears.",
+    "So he runs to the clock tower. Sixty seconds.",
+    "First problem. The road is lava!",
+    "Second problem. The duck wants a bribe.",
+    "Ten seconds left. Bob hides in the same cardboard box.",
+    "Three. Two. One.",
+    "At three P M, the whole town vanishes. Again. Everyone, except Bob.",
+    "Bob never wrote the list. Comment your name. See you on Day one oh one."
+   ],
+   "disp": [
+    "Day 100. Today the mayor reads a new list. And it has YOUR name on it.",
+    "Bob is the mayor now. The whole town lines up, begging him to take their names off.",
+    "But Bob cannot delete it. Every time he crosses a name out, a new one appears.",
+    "So he runs to the clock tower. 60 seconds.",
+    "First problem. The road is lava!",
+    "Second problem. The duck wants a bribe.",
+    "10 seconds left. Bob hides in the same cardboard box.",
+    "Three. Two. One.",
+    "At 3 PM, the whole town vanishes. Again. Everyone, except Bob.",
+    "Bob never wrote the list. Comment your name. See you on Day 101."
+   ],
+   "title": "Bob Is the Mayor Now. Your Name Is on the List",
+   "description": "Day 100. Bob became mayor and found a list with YOUR name on it. 😱\nComment your name and see if you make tomorrow's video.\nFollow for Day 101.\n#shorts #animation #storytime",
+   "tags": [
+    "shorts",
+    "animation",
+    "3D animation",
+    "storytime",
+    "blocky animation",
+    "funny",
+    "brainrot"
+   ]
+  },
+  "d101": {
+   "slots": [
+    5,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "night": true,
+   "texts": [
+    "In this town, gravity changes every hour. It is fifty-nine minutes past.",
+    "Bob has one minute to find something to hold on to.",
+    "The floor turns into a ceiling. Then the road turns into a wall.",
+    "The only thing that never floats is the giant duck.",
+    "So Bob hides inside a cardboard box. Smart? Maybe.",
+    "Three. Two. One.",
+    "At the top of the hour, the whole town floats away. Everyone, except Bob.",
+    "Now Bob is the mayor again. What would you grab first? Comment one word."
+   ],
+   "disp": [
+    "In this town, gravity changes every hour. It is 59 minutes past.",
+    "Bob has 1 minute to find something to hold on to.",
+    "The floor turns into a ceiling. Then the road turns into a wall.",
+    "The only thing that never floats is the giant duck.",
+    "So Bob hides inside a cardboard box. Smart? Maybe.",
+    "Three. Two. One.",
+    "At the top of the hour, the whole town floats away. Everyone, except Bob.",
+    "Now Bob is the mayor again. What would you grab first? Comment one word."
+   ],
+   "title": "This Town's Gravity Changes Every Hour",
+   "description": "Day 101. It's 59 minutes past the hour and gravity is about to flip again. What would YOU grab first? 🙃\nComment one word below.\nFollow for Day 102.\n#shorts #animation #funny",
+   "tags": [
+    "shorts",
+    "animation",
+    "3D animation",
+    "storytime",
+    "blocky animation",
+    "funny",
+    "brainrot"
+   ]
+  },
+  "d102": {
+   "slots": [
+    6,
+    6,
+    3,
+    4,
+    7,
+    8,
+    9,
+    6
+   ],
+   "night": false,
+   "texts": [
+    "The duck from Day ninety-nine just got elected mayor.",
+    "His first law. Everyone must carry snacks.",
+    "Bob has no snacks. He has sixty seconds to find some.",
+    "The only snack shop is across the lava.",
+    "So he sneaks past the guards inside a cardboard box.",
+    "Three. Two. One.",
+    "At three P M, the duck bans everyone who forgot snacks. The whole town vanishes. Everyone, except Bob.",
+    "The duck's second law is a secret. Would you vote for the duck? Comment yes or no."
+   ],
+   "disp": [
+    "The duck from Day 99 just got elected mayor.",
+    "His first law. Everyone must carry snacks.",
+    "Bob has no snacks. He has 60 seconds to find some.",
+    "The only snack shop is across the lava.",
+    "So he sneaks past the guards inside a cardboard box.",
+    "Three. Two. One.",
+    "At 3 PM, the duck bans everyone who forgot snacks. The whole town vanishes. Everyone, except Bob.",
+    "The duck's second law is a secret. Would you vote for the duck? Comment yes or no."
+   ],
+   "title": "The Duck Is Mayor Now And Bob Has No Snacks",
+   "description": "Day 102. A giant duck won the election. His first law: bring snacks. 🦆\nYes or no, would you vote for the duck? Comment below.\nFollow for Day 103.\n#shorts #funny #animation",
+   "tags": [
+    "shorts",
+    "animation",
+    "3D animation",
+    "storytime",
+    "blocky animation",
+    "funny",
+    "brainrot"
+   ]
+  }
  }
 }

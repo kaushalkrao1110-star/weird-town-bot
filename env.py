@@ -139,12 +139,9 @@ def house(sc,x,z,sx,i):
     sc.box((x+sx*1.4,7.1,z-1.8),(.9,2.4,.9),(150,70,60))
     sc.box((fx-sx*.02,2.3,z+1.2),(.25,2.5,1.5),(235,235,230)); sc.box((fx-sx*.1,2.25,z+1.2),(.2,2.3,1.2),(110,62,40)); sc.ell((fx-sx*.25,2.2,z+1.65),(.09,.09,.09),(230,200,80),seg=(8,6))
     sc.box((fx-sx*.9,1.35,z+1.2),(1.5,.3,1.9),(150,145,140))
-    for zz,lit in ((z-1.7,i%2==1),(z-1.7+0,False)):
-        pass
     for zz,lit in ((z-1.8,i%2==1),):
         sc.box((fx,3.4,zz),(.22,1.5,1.3),(240,240,235)); sc.box((fx-sx*.08,3.4,zz),(.2,1.25,1.05),(255,214,130) if lit else (120,170,212))
         if lit: sc.glows.append(((fx-sx*.5,3.4,zz),3.2,(255,200,110)))
-    sc.box((fx,3.4,z+1.2+2.6),(.22,1.5,1.3),(240,240,235)) if False else None
     for dz in (-1.8,0,1.8): sc.ell((x-sx*5.1,1.55,z+dz),(1.0,.75,1.0),(58+(i*13)%30,128+(dz*10)%30,62),seg=(9,6))
     shadow_box(sc,x,z,6.4,6.4,6.5)
 def tree(sc,x,z,i):
@@ -157,15 +154,15 @@ def lamp(sc,x,z):
     if not near(sc,x,z): return
     sc.box((x,3.6,z),(.25,5,.25),(55,55,64)); sc.box((x-.55*(1 if x>0 else -1),6.15,z),(1.1,.18,.18),(55,55,64)); sc.ell((x-1.0*(1 if x>0 else -1),5.95,z),(.38,.3,.38),(255,242,176),seg=(9,6),rim=0)
     sc.glows.append(((x-1.0*(1 if x>0 else -1),5.95,z),7,(255,214,140)))
+PAL=[(220,60,70),(60,190,120),(240,150,40),(150,90,220),(60,170,220),(230,100,170),(200,200,70),(120,120,130),(90,200,200)]
 def bunting(sc,z,t):
     pts=[]
     for k in range(13):
-        u=k/12; x=-4.9+9.8*u; y=6.2-1.0*math.sin(math.pi*u)*-1*-1; y=6.2-.8*math.sin(math.pi*u)
+        u=k/12; x=-4.9+9.8*u; y=6.2-.8*math.sin(math.pi*u)
         pts.append((x,y,z))
     for k in range(12):
         (x0,y0,_),(x1,y1,_)=pts[k],pts[k+1]; xm,ym=(x0+x1)/2,(y0+y1)/2-.1+.05*math.sin(t*3+k)
         sc.poly([(xm-.4,ym,z),(xm+.4,ym,z),(xm,ym-.9,z)],PAL[k%len(PAL)],(0,0,-1),(30,20,20),two=True)
-PAL=[(220,60,70),(60,190,120),(240,150,40),(150,90,220),(60,170,220),(230,100,170),(200,200,70),(120,120,130),(90,200,200)]
 def town(sc,t):
     rnd=random.Random(5)
     sc.box((0,.5,40),(110,1,140),(96,162,70),lvl=3)
@@ -210,7 +207,7 @@ def lava_quads(sc,t):
 def hopWorld(sc,t):
     lava_quads(sc,t); rnd=random.Random(8)
     for k,x in enumerate((-3,3,9)):
-        sc.box((x,.5,0),(4.4,1,4.4),(152,146,162)); sc.box((x,.12,0),(3.6,.5,3.6),(110,60,50)); sc.flat([(x-2,1.01,-2),(x+2,1.01,-2),(x+2,1.01,2),(x-2,1.01,2)],(165,160,176),.5) if False else None
+        sc.box((x,.5,0),(4.4,1,4.4),(152,146,162)); sc.box((x,.12,0),(3.6,.5,3.6),(110,60,50))
         sc.glows.append(((x,0.3,0),9,(255,120,40)))
     for k in range(9):
         x=-26+k*7+rnd.uniform(-2,2); h=rnd.uniform(6,16); sc.ell((x,h/2,rnd.uniform(12,24)),(rnd.uniform(2,4),h/2,rnd.uniform(2,4)),(62,44,62),seg=(10,8))
