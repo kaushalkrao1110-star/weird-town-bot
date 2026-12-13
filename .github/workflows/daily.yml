@@ -35,9 +35,9 @@ jobs:
       - name: Render and upload
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID }}
-          YT_ACCOUNT_ID: ${{ vars.YT_ACCOUNT_ID || 'youtube_haem-sprung' }}
-          GMAIL_ACCOUNT_ID: ${{ vars.GMAIL_ACCOUNT_ID || 'gmail_othin-virus' }}
+          COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || 'weird-town-bot' }}
+          YT_ACCOUNT_ID: ${{ vars.YT_ACCOUNT_ID }}
+          GMAIL_ACCOUNT_ID: ${{ vars.GMAIL_ACCOUNT_ID }}
           NOTIFY_EMAIL: ${{ vars.NOTIFY_EMAIL || 'kaushalkrao1110@gmail.com' }}
           EPISODE: ${{ github.event.inputs.episode }}
           PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
