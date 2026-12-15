@@ -2,7 +2,8 @@
  "order": [
   "d100",
   "d101",
-  "d102"
+  "d102mc",
+  "d103mc"
  ],
  "episodes": {
   "d100": {
@@ -141,6 +142,79 @@
     "blocky animation",
     "funny",
     "brainrot"
+   ]
+  },
+  "d102mc": {
+   "engine": "mc",
+   "night": false,
+   "day": "DAY 102",
+   "hook": "ONE BLOCK VANISHES\nEVERY NIGHT",
+   "slots": [],
+   "texts": [
+    "One block vanishes every night. Tonight, it's the block under Bob.",
+    "He has sixty seconds. So he builds a bridge.",
+    "But a boomer heard him. And it's hissing.",
+    "One block left. Cobblestone or dirt? Comment your pick.",
+    "Three. Two. One.",
+    "Bob jumps. Lands on its head. And it pops into confetti.",
+    "Tomorrow, the block under YOUR name vanishes. Follow, so you don't fall."
+   ],
+   "disp": [
+    "One block vanishes every night. Tonight, it's the block under Bob.",
+    "He has 60 seconds. So he builds a bridge.",
+    "But a boomer heard him. And it's hissing.",
+    "One block left. Cobblestone or dirt? Comment your pick.",
+    "Three. Two. One.",
+    "Bob jumps. Lands on its head. And it pops into confetti.",
+    "Tomorrow, the block under YOUR name vanishes. Follow, so you don't fall."
+   ],
+   "title": "One Block Vanishes Every Night In This World",
+   "description": "Day 102. Bob has 60 seconds to cross the void before his block vanishes. 😱\nCobblestone or dirt? Comment your pick.\nFollow for Day 103.\n#shorts #animation #blocky",
+   "tags": [
+    "shorts",
+    "animation",
+    "blocky animation",
+    "minecraft style",
+    "3D animation",
+    "storytime",
+    "funny"
+   ]
+  },
+  "d103mc": {
+   "engine": "mc",
+   "night": true,
+   "day": "DAY 103",
+   "hook": "TWO BLOCKS VANISH\nTONIGHT",
+   "boomers": 2,
+   "slots": [],
+   "texts": [
+    "Day one oh three. Tonight, two blocks vanish. And Bob only has sixty seconds.",
+    "So he builds another bridge. Fast.",
+    "But the boomer is back. And this time, it brought a friend.",
+    "One block left. Cobblestone or dirt? Comment which one saves him.",
+    "Three. Two. One.",
+    "Bob jumps. Both boomers pop. And the whole sky fills with confetti.",
+    "Tomorrow, three blocks vanish. Follow, if you want to see Day one oh four."
+   ],
+   "disp": [
+    "Day 103. Tonight, two blocks vanish. And Bob only has 60 seconds.",
+    "So he builds another bridge. Fast.",
+    "But the boomer is back. And this time, it brought a friend.",
+    "One block left. Cobblestone or dirt? Comment which one saves him.",
+    "Three. Two. One.",
+    "Bob jumps. Both boomers pop. And the whole sky fills with confetti.",
+    "Tomorrow, three blocks vanish. Follow, if you want to see Day 104."
+   ],
+   "title": "Tonight Two Blocks Vanish And The Boomers Are Back",
+   "description": "Day 103. Two blocks vanish tonight, and the boomer brought a friend. 😱\nCobblestone or dirt? Comment which one saves Bob.\nFollow for Day 104.\n#shorts #animation #blocky",
+   "tags": [
+    "shorts",
+    "animation",
+    "blocky animation",
+    "minecraft style",
+    "3D animation",
+    "storytime",
+    "funny"
    ]
   }
  }

@@ -17,8 +17,9 @@ def pick():
     return None
 def render(ep):
     env=dict(os.environ,EP=ep)
-    subprocess.run([sys.executable,'film5.py','prep'],check=True,env=env)
-    subprocess.run([sys.executable,'film5.py','part','0','100000'],check=True,env=env)
+    script='film_mc.py' if CFG['episodes'][ep].get('engine')=='mc' else 'film5.py'
+    subprocess.run([sys.executable,script,'prep'],check=True,env=env)
+    subprocess.run([sys.executable,script,'part','0','100000'],check=True,env=env)
     out=os.path.join(OUT,ep+'.mp4')
     subprocess.run(['ffmpeg','-y','-v','error','-i',f'part_{ep}_0.mp4','-i',f'film_{ep}.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-shortest',out],check=True)
     return out

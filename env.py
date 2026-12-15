@@ -92,7 +92,7 @@ def sky_for(kind,cam):
         left=min(max(left,0),PW-W); top=min(max(top,0),PH-H)
         return _PANO.crop((int(left),int(top),int(left)+W,int(top)+H))
     yy=np.linspace(0,1,H)[:,None,None]
-    c0,c1={'lava':((18,8,30),(150,50,20)),'room':((38,28,52),(70,50,75)),'hall':((28,22,44),(60,44,66))}[kind]
+    c0,c1={'lava':((18,8,30),(150,50,20)),'room':((38,28,52),(70,50,75)),'hall':((28,22,44),(60,44,66)),'mc':((70,150,255),(205,232,255))}[kind]
     return Image.fromarray(((np.array(c0)*(1-yy)+np.array(c1)*yy)*np.ones((H,W,3))).astype(np.uint8)).convert('RGBA')
 # ---- post
 yv,xv=np.mgrid[0:H,0:W]; VIG=(1-0.30*(((xv-W/2)/(W/2))**2+((yv-H/2)/(H/2))**2*.6))[...,None].astype(np.float32)
@@ -118,7 +118,7 @@ def post(im,kind):
     b=np.clip(b-0.6,0,1)*1.5; big=np.asarray(Image.fromarray((np.clip(b,0,1)*255).astype(np.uint8)).resize((W,H),Image.BILINEAR),np.float32)/255
     a=a+big*0.45
     a=(a-0.5)*1.07+0.5
-    if kind=='town' and NIGHT: a=a*np.array([.55,.62,.98],np.float32)
+    if kind in ('town','mc') and NIGHT: a=a*np.array([.62,.68,.95],np.float32)
     elif kind=='town': a=a*np.array([1.04,1.0,.95],np.float32)
     elif kind=='lava': a=a*np.array([1.06,.97,.92],np.float32)
     a=a*VIG
