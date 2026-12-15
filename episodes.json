@@ -147,8 +147,6 @@
   "d102mc": {
    "engine": "mc",
    "night": false,
-   "day": "DAY 102",
-   "hook": "ONE BLOCK VANISHES\nEVERY NIGHT",
    "slots": [],
    "texts": [
     "One block vanishes every night. Tonight, it's the block under Bob.",

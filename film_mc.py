@@ -13,7 +13,7 @@ SR=24000
 EP=os.environ.get('EP','d102mc')
 E=json.load(open('episodes.json'))['episodes'][EP]
 DISP=E['disp']
-_env.NIGHT=E.get('night',False)
+import env as _e2; _e2.NIGHT=E.get('night',False)
 if sys.argv[1]=='prep':
     k=Kokoro('kokoro.onnx','voices.bin'); aud=[]
     for tx in E['texts']:
@@ -175,7 +175,7 @@ def hud(im,t):
     f=font(46); tw=d.textlength(txt,font=f)
     d.rounded_rectangle([W-tw-60,60,W-24,130],radius=16,fill=(0,0,0,150)); d.text((W-tw-42,66),txt,font=f,fill=col)
 WORDS=[]
-EMPH={'vanishes','vanished','boomer','boomers','three','two','one','bob','block','blocks','comment','follow','confetti','cobblestone','dirt','your'}
+EMPH={'vanishes','vanished','boomer','three','two','one','bob','block','comment','follow','confetti','cobblestone','dirt','your'}
 for i,(a,tx) in enumerate(zip(aud,DISP)):
     ws=tx.split(); wt=[len(w)+(5 if w[-1] in '.,!?' else 0) for w in ws]; dur=len(a)/SR; tot=sum(wt); tcur=starts[i]
     for w,x in zip(ws,wt):
