@@ -1,4 +1,4 @@
-import os, sys, json, subprocess, re, traceback
+import os, sys, json, subprocess, re, traceback, time, html
 ROOT=os.path.dirname(os.path.abspath(__file__)); os.chdir(ROOT)
 OUT=os.path.join(ROOT,'out'); os.makedirs(OUT,exist_ok=True)
 CFG=json.load(open('episodes.json'))
@@ -69,6 +69,34 @@ def notify(cl,subject,body,attach=None):
     if attach and os.path.exists(attach) and os.path.getsize(attach)<18*1024*1024: args['attachment']=attach
     try: run(cl,'GMAIL_SEND_EMAIL',args,acct=resolve(cl,'gmail',GM_HINT))
     except Exception as e: print('email failed:',e)
+CHANNEL_ID=os.environ.get('CHANNEL_ID','UCRS_looHU5J72lS1cRRoPFA')
+def recent(cl,acct,n=10):
+    try:
+        res=run(cl,'YOUTUBE_LIST_CHANNEL_VIDEOS',{'channelId':CHANNEL_ID,'part':'snippet','maxResults':n,'order':'date'},acct=acct)
+        items=((res.get('data') or {}).get('response_data') or {}).get('items',[])
+        out=[]
+        for v in items:
+            i=v.get('id'); vid=i.get('videoId') if isinstance(i,dict) else i
+            out.append((vid,html.unescape(v.get('snippet',{}).get('title',''))))
+        return out
+    except Exception as e:
+        print('recent failed:',e); return []
+def stats_text(cl,acct):
+    try:
+        rec=recent(cl,acct,10)
+        if not rec: return ''
+        res=run(cl,'YOUTUBE_VIDEO_DETAILS',{'id':','.join(v for v,_ in rec),'part':'statistics'},acct=acct)
+        items=((res.get('data') or {}).get('response_data') or {}).get('items',[])
+        st={i['id']:i.get('statistics',{}) for i in items}
+        return '\n\nCHANNEL STATS\n'+'\n'.join(f"{t[:50]}: {st.get(v,{}).get('viewCount','?')} views, {st.get(v,{}).get('likeCount','?')} likes, {st.get(v,{}).get('commentCount','?')} comments" for v,t in rec)
+    except Exception as e:
+        print('stats failed:',e); return ''
+def latest_id(cl,acct,title):
+    for _ in range(3):
+        time.sleep(15)
+        for vid,t in recent(cl,acct,5):
+            if t.strip()==title.strip(): return vid
+    return None
 def upload(cl,path,meta):
     acct=resolve(cl,'youtube',YT_HINT)
     base=dict(title=meta['title'][:100],description=meta['description'],tags=meta['tags'],categoryId='24',privacyStatus=PRIVACY)
@@ -78,7 +106,8 @@ def upload(cl,path,meta):
         res=run(cl,'YOUTUBE_UPLOAD_VIDEO',dict(base,videoFilePath=path),acct=acct)
     if not (isinstance(res,dict) and res.get('successful')):
         raise RuntimeError('YouTube upload failed: '+str(res)[:600])
-    return find_id(res.get('data')), res
+    vid=latest_id(cl,acct,meta['title'])
+    return (vid or find_id(res.get('data'))), res
 def main():
     ep=pick()
     cl=None
@@ -87,6 +116,11 @@ def main():
     if not ep:
         notify(cl,'Weird Town Bob: queue is empty','Every episode in episodes.json has been posted. Add more episodes.'); return 0
     meta=CFG['episodes'][ep]
+    if cl is not None:
+        ya=resolve(cl,'youtube',YT_HINT)
+        if any(t.strip()==meta['title'].strip() for _,t in recent(cl,ya,10)):
+            STATE['posted'].append(ep); save_state()
+            notify(cl,f'Weird Town Bob: {ep} was already on the channel','Skipped to avoid a duplicate.'+stats_text(cl,ya)); return 0
     try: path=render(ep)
     except Exception:
         notify(cl,f'Weird Town Bob: render failed ({ep})',traceback.format_exc()[-1500:]); return 1
@@ -99,6 +133,6 @@ def main():
         return 1
     STATE['posted'].append(ep); save_state()
     link=f'https://youtube.com/shorts/{vid}' if vid else '(video id not found in response)'
-    notify(cl,f'Weird Town Bob: {ep} is up ({PRIVACY})',f'Posted: {meta["title"]}\n{link}\n\nPin your comment: Drop your name 👇')
+    notify(cl,f'Weird Town Bob: {ep} is up ({PRIVACY})',f'Posted: {meta["title"]}\n{link}\n\nPin your comment: Drop your name 👇'+stats_text(cl,resolve(cl,'youtube',YT_HINT)))
     return 0
 if __name__=='__main__': sys.exit(main())

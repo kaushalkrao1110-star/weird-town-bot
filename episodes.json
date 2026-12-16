@@ -3,7 +3,8 @@
   "d100",
   "d101",
   "d102mc",
-  "d103mc"
+  "d103mc",
+  "d104mc"
  ],
  "episodes": {
   "d100": {
@@ -205,6 +206,43 @@
    ],
    "title": "Tonight Two Blocks Vanish And The Boomers Are Back",
    "description": "Day 103. Two blocks vanish tonight, and the boomer brought a friend. 😱\nCobblestone or dirt? Comment which one saves Bob.\nFollow for Day 104.\n#shorts #animation #blocky",
+   "tags": [
+    "shorts",
+    "animation",
+    "blocky animation",
+    "minecraft style",
+    "3D animation",
+    "storytime",
+    "funny"
+   ]
+  },
+  "d104mc": {
+   "engine": "mc",
+   "night": false,
+   "day": "DAY 104",
+   "hook": "THE ISLAND SHRINKS\nTONIGHT",
+   "boomers": 2,
+   "slots": [],
+   "texts": [
+    "Day one oh four. Tonight, the whole island shrinks. And Bob is standing on the last block.",
+    "He has sixty seconds. So he builds a bridge. Faster than ever.",
+    "But the boomers are waiting. And they are not alone.",
+    "One block left. Cobblestone or dirt? Comment what you would pick.",
+    "Three. Two. One.",
+    "Bob jumps. Pop. Pop. Confetti everywhere.",
+    "Tomorrow, the boomers get smarter. Follow for Day one oh five."
+   ],
+   "disp": [
+    "Day 104. Tonight, the whole island shrinks. And Bob is standing on the last block.",
+    "He has 60 seconds. So he builds a bridge. Faster than ever.",
+    "But the boomers are waiting. And they are not alone.",
+    "One block left. Cobblestone or dirt? Comment what you would pick.",
+    "Three. Two. One.",
+    "Bob jumps. Pop. Pop. Confetti everywhere.",
+    "Tomorrow, the boomers get smarter. Follow for Day 105."
+   ],
+   "title": "The Whole Island Shrinks Tonight And Bob Is On The Last Block",
+   "description": "Day 104. The island is shrinking and Bob has 60 seconds. 😱\nCobblestone or dirt? Comment your pick.\nFollow for Day 105.\n#shorts #animation #blocky",
    "tags": [
     "shorts",
     "animation",
