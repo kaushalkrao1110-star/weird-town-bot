@@ -17,12 +17,12 @@ import env as _e2; _e2.NIGHT=E.get('night',False)
 if sys.argv[1]=='prep':
     k=Kokoro('kokoro.onnx','voices.bin'); aud=[]
     for tx in E['texts']:
-        a_,_=k.create(tx,voice='am_puck',speed=1.06,lang='en-us'); aud.append(a_)
+        a_,_=k.create(tx,voice='am_puck',speed=1.12,lang='en-us'); aud.append(a_)
     np.save(f'aud_{EP}.npy',np.array(aud,dtype=object),allow_pickle=True); sys.exit()
 aud=list(np.load(f'aud_{EP}.npy',allow_pickle=True))
-gap=0.16; starts=[]; t=0.1
+gap=0.10; starts=[]; t=0.1
 for a in aud: starts.append(t); t+=len(a)/SR+gap
-ENDS=starts[1:]+[t+0.8]; END=ENDS[-1]
+ENDS=starts[1:]+[t+0.5]; END=ENDS[-1]
 seg=lambda i:(starts[i]-0.06 if i>0 else 0, ENDS[i]-0.06 if i<len(aud)-1 else END)
 NS=len(aud)
 print('END',round(END,2),[round(x,1) for x in starts])
@@ -122,7 +122,7 @@ def build(t):
             gblock(sc,6+2*kk,-dy,0,'grass' if kk%2==0 else 'dirt',seed=kk+30,k=k*pop*popk)
     if i==3:
         for dz,kd in ((-1.6,'cobble'),(1.6,'dirt')):
-            tbox(sc,(13.4,4.6+0.3*math.sin(t*3+dz),dz*0.9),(1.4,1.4,1.4),kd,Ry(t*1.5),(0,0,0),seed=3,n=4)
+            tbox(sc,(13.4+dz*1.1,4.6+0.3*math.sin(t*3+dz),0),(1.4,1.4,1.4),kd,Ry(t*1.5),(0,0,0),seed=3,n=4)
     hero(sc,(bobx,boy,0),yaw=yaw,ph=ph,walk=walk,arms=arms)
     if boomx is not None and boomvis: boomer(sc,(boomx,0,0),yaw=-math.pi/2,ph=t*9,flash=(1.0 if boomf>0.8 else 0.0),puff=puff)
     if E.get('boomers',1)>=2 and boomx is not None and boomvis: boomer(sc,(boomx+2.6,0,0),yaw=-math.pi/2,ph=t*9+1.3,flash=(1.0 if boomf>0.8 else 0.0),puff=puff)
@@ -200,6 +200,19 @@ def frame(t):
         r=int(F*30/p[2]*1.0)+30; sd.rectangle([p[0]-r*2,p[1]-r*2,p[0]+r*2,p[1]+r*2],fill=(255,255,220,60)); sd.rectangle([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=(255,244,160,255))
     im=sc.render(sky); im=post(im,'mc')
     caption(im,E.get("hook","ONE BLOCK VANISHES\nEVERY NIGHT"),150,0,2.4,t,size=72)
+    if NS>=7:
+        a3,b3=seg(3)
+        if a3<=t<b3:
+            d_=ImageDraw.Draw(im,'RGBA')
+            for lab,(bx,by,bz) in (("A",(13.4-1.76,4.6+0.3*math.sin(t*3-1.6),0)),("B",(13.4+1.76,4.6+0.3*math.sin(t*3+1.6),0))):
+                p=sc.cam.proj((bx,by+1.6,bz))
+                if p[2]>1:
+                    f_=font(120); tw=d_.textlength(lab,font=f_); d_.text((p[0]-tw/2,p[1]-70),lab,font=f_,fill=(255,255,255,255),stroke_width=10,stroke_fill=(0,0,0,255))
+            caption(im,"TYPE A OR B",150,a3,b3,t,color=(255,255,255),size=76)
+        a4,b4=seg(4)
+        if a4<=t<b4:
+            d_=ImageDraw.Draw(im,'RGBA'); f_=font(44); s_="FOLLOW FOR THE NEXT ONE"; tw=d_.textlength(s_,font=f_)
+            d_.rounded_rectangle([(W-tw)/2-24,H-170,(W+tw)/2+24,H-100],radius=20,fill=(0,0,0,170)); d_.text(((W-tw)/2,H-163),s_,font=f_,fill=(255,230,60,255))
     hud(im,t); word_cap(im,t); return im
 if sys.argv[1]=='test':
     for j,tt in enumerate([END*f for f in (.03,.1,.2,.3,.4,.5,.58,.66,.75,.83,.9,.97)]):
