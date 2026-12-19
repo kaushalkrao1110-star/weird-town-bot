@@ -17,7 +17,7 @@ def pick():
     return None
 def render(ep):
     env=dict(os.environ,EP=ep)
-    script='film_mc.py' if CFG['episodes'][ep].get('engine')=='mc' else 'film5.py'
+    script={'mc':'film_mc.py','mcf':'film_mcf.py'}.get(CFG['episodes'][ep].get('engine'),'film5.py')
     subprocess.run([sys.executable,script,'prep'],check=True,env=env)
     subprocess.run([sys.executable,script,'part','0','100000'],check=True,env=env)
     out=os.path.join(OUT,ep+'.mp4')

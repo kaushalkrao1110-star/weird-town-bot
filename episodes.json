@@ -4,7 +4,8 @@
   "d101",
   "d102mc",
   "d103mc",
-  "d104mc"
+  "d104mc",
+  "mc_facts1"
  ],
  "episodes": {
   "d100": {
@@ -251,6 +252,36 @@
     "3D animation",
     "storytime",
     "funny"
+   ]
+  },
+  "mc_facts1": {
+   "engine": "mcf",
+   "voice": "am_puck",
+   "speed": 1.1,
+   "texts": [
+    "Three Minecraft facts that sound fake.",
+    "Number one. Creepers were a mistake. Notch was making a pig, and mixed up the numbers. Tall, instead of long.",
+    "Number two. Endermen speak English. It's just played backwards. Hey. What's up.",
+    "Number three. One Minecraft day lasts twenty real minutes. That's it.",
+    "Which one surprised you? Type one, two, or three."
+   ],
+   "disp": [
+    "3 Minecraft facts that sound fake.",
+    "Number 1. Creepers were a mistake. Notch was making a pig, and mixed up the numbers. Tall, instead of long.",
+    "Number 2. Endermen speak English. It's just played backwards. Hey. What's up.",
+    "Number 3. One Minecraft day lasts 20 real minutes. That's it.",
+    "Which one surprised you? Type 1, 2, or 3."
+   ],
+   "title": "3 Minecraft Facts That Sound Fake (But Are Real)",
+   "description": "Creepers were a coding accident, Endermen speak backwards English, and one Minecraft day is 20 real minutes. 🤯\nWhich fact surprised you? Type 1, 2 or 3!\nFollow for more facts.\nMinecraft-style animation. Not affiliated with Mojang or Microsoft.\n#shorts #minecraft #facts",
+   "tags": [
+    "shorts",
+    "minecraft facts",
+    "minecraft",
+    "facts",
+    "gaming facts",
+    "minecraft style",
+    "animation"
    ]
   }
  }
