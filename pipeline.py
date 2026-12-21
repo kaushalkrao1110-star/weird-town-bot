@@ -17,7 +17,7 @@ def pick():
     return None
 def render(ep):
     env=dict(os.environ,EP=ep)
-    script={'mc':'film_mc.py','mcf':'film_mcf.py'}.get(CFG['episodes'][ep].get('engine'),'film5.py')
+    script={'mc':'film_mc.py','mcf':'film_mcf.py','mcf2':'film_mcf2.py'}.get(CFG['episodes'][ep].get('engine'),'film5.py')
     subprocess.run([sys.executable,script,'prep'],check=True,env=env)
     subprocess.run([sys.executable,script,'part','0','100000'],check=True,env=env)
     out=os.path.join(OUT,ep+'.mp4')
@@ -98,6 +98,12 @@ def latest_id(cl,acct,title):
             if t.strip()==title.strip(): return vid
     return None
 def upload(cl,path,meta):
+    if os.environ.get('GOOGLE_REFRESH_TOKEN'):
+        try:
+            import yt_direct
+            return yt_direct.upload(path,meta,PRIVACY),{'successful':True,'direct':True}
+        except Exception as e:
+            print('direct upload failed, falling back to Composio:',e)
     acct=resolve(cl,'youtube',YT_HINT)
     base=dict(title=meta['title'][:100],description=meta['description'],tags=meta['tags'],categoryId='24',privacyStatus=PRIVACY)
     res=run(cl,'YOUTUBE_MULTIPART_UPLOAD_VIDEO',dict(base,videoFile=path),acct=acct)

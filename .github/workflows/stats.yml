@@ -1,0 +1,32 @@
+name: stats-check
+on:
+  schedule:
+    - cron: '30 20,2,8 * * *'   # about 6h, 12h and 18h after the 14:30 UTC post
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install composio requests
+      - name: Read stats
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || 'weird-town-bot' }}
+          YT_ACCOUNT_ID: ${{ vars.YT_ACCOUNT_ID }}
+          GMAIL_ACCOUNT_ID: ${{ vars.GMAIL_ACCOUNT_ID }}
+          NOTIFY_EMAIL: ${{ vars.NOTIFY_EMAIL || 'kaushalkrao1110@gmail.com' }}
+        run: python stats.py
+      - name: Save log
+        if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add stats_log.txt
+          git diff --cached --quiet || (git commit -m "stats log" && git push)

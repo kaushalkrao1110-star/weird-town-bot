@@ -5,7 +5,8 @@
   "d102mc",
   "d103mc",
   "d104mc",
-  "mc_facts1"
+  "mc_facts1",
+  "mc_facts2"
  ],
  "episodes": {
   "d100": {
@@ -274,6 +275,38 @@
    ],
    "title": "3 Minecraft Facts That Sound Fake (But Are Real)",
    "description": "Creepers were a coding accident, Endermen speak backwards English, and one Minecraft day is 20 real minutes. 🤯\nWhich fact surprised you? Type 1, 2 or 3!\nFollow for more facts.\nMinecraft-style animation. Not affiliated with Mojang or Microsoft.\n#shorts #minecraft #facts",
+   "tags": [
+    "shorts",
+    "minecraft facts",
+    "minecraft",
+    "facts",
+    "gaming facts",
+    "minecraft style",
+    "animation"
+   ]
+  },
+  "mc_facts2": {
+   "engine": "mcf2",
+   "voice": "am_puck",
+   "speed": 1.1,
+   "slots": [],
+   "night": false,
+   "texts": [
+    "Three more Minecraft facts that sound fake.",
+    "Number one. Minecraft was almost called Cave Game.",
+    "Number two. One step in the Nether equals eight steps in the Overworld.",
+    "Number three. Cats scare away creepers. Seriously.",
+    "Which one did you not know? Type one, two, or three."
+   ],
+   "disp": [
+    "3 more Minecraft facts that sound fake.",
+    "Number 1. Minecraft was almost called Cave Game.",
+    "Number 2. One step in the Nether equals 8 steps in the Overworld.",
+    "Number 3. Cats scare away creepers. Seriously.",
+    "Which one did you not know? Type 1, 2, or 3."
+   ],
+   "title": "3 MORE Minecraft Facts That Sound Fake (But Are Real)",
+   "description": "Minecraft was almost called Cave Game, 1 step in the Nether is 8 in the Overworld, and cats scare away creepers. 🤯\nWhich fact did you not know? Type 1, 2 or 3!\nFollow for more facts.\nMinecraft-style animation. Not affiliated with Mojang or Microsoft.\n#shorts #minecraft #facts",
    "tags": [
     "shorts",
     "minecraft facts",
