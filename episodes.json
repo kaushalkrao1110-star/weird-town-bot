@@ -6,7 +6,8 @@
   "d103mc",
   "d104mc",
   "mc_facts1",
-  "mc_facts2"
+  "mc_facts2",
+  "mc_facts3"
  ],
  "episodes": {
   "d100": {
@@ -312,6 +313,39 @@
     "minecraft facts",
     "minecraft",
     "facts",
+    "gaming facts",
+    "minecraft style",
+    "animation"
+   ]
+  },
+  "mc_facts3": {
+   "engine": "mcf3",
+   "voice": "am_puck",
+   "speed": 1.1,
+   "slots": [],
+   "night": false,
+   "texts": [
+    "Three more Minecraft facts. Number three is huge.",
+    "Number one. Don't sleep for three in game days, and phantoms attack you.",
+    "Number two. The Minecraft world is about seven times the size of Earth.",
+    "Number three. Minecraft has sold over three hundred million copies.",
+    "Which one shocked you most? Type one, two, or three."
+   ],
+   "disp": [
+    "3 more Minecraft facts. Number 3 is huge.",
+    "Number 1. Don't sleep for 3 in-game days, and phantoms attack you.",
+    "Number 2. The Minecraft world is about 7 times the size of Earth.",
+    "Number 3. Minecraft has sold over 300 million copies.",
+    "Which one shocked you most? Type 1, 2, or 3."
+   ],
+   "title": "3 Minecraft Facts That Shock Everyone (Phantoms, 7 Earths, 300M)",
+   "description": "Don't sleep for 3 in-game days and phantoms attack, the Minecraft world is about 7x the size of Earth, and the game has sold over 300 million copies. 🤯\nWhich fact shocked you most? Type 1, 2 or 3!\nFollow for more facts.\nMinecraft-style animation. Not affiliated with Mojang or Microsoft.\n#shorts #minecraft #facts",
+   "tags": [
+    "shorts",
+    "minecraft facts",
+    "minecraft",
+    "facts",
+    "phantoms",
     "gaming facts",
     "minecraft style",
     "animation"

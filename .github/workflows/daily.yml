@@ -33,7 +33,7 @@ jobs:
           curl -sL -o kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           curl -sL -o voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
       - name: Generate engines
-        run: python gen_mcf2.py
+        run: python gen_mcf2.py && python gen_mcf3.py
       - name: Render and upload
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
