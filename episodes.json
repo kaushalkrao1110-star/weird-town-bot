@@ -7,7 +7,7 @@
   "d104mc",
   "mc_facts1",
   "mc_facts2",
-  "mc_facts3"
+  "town_space1"
  ],
  "episodes": {
   "d100": {
@@ -348,6 +348,39 @@
     "phantoms",
     "gaming facts",
     "minecraft style",
+    "animation"
+   ]
+  },
+  "town_space1": {
+   "engine": "town",
+   "voice": "af_bella",
+   "speed": 1.05,
+   "slots": [],
+   "night": false,
+   "texts": [
+    "Three space facts that sound fake.",
+    "Number one. On Venus, a day is longer than a year.",
+    "Number two. Sunlight takes eight minutes to reach you. You always see the Sun in the past.",
+    "Number three. Saturn is lighter than water. It would float.",
+    "Which one blew your mind? Type one, two, or three."
+   ],
+   "disp": [
+    "3 space facts that sound fake.",
+    "Number 1. On Venus, a day is longer than a year.",
+    "Number 2. Sunlight takes 8 minutes to reach you. You always see the Sun in the past.",
+    "Number 3. Saturn is lighter than water. It would float.",
+    "Which one blew your mind? Type 1, 2, or 3."
+   ],
+   "title": "3 Space Facts That Sound Fake (Venus, Sunlight, Saturn)",
+   "description": "On Venus a day is longer than a year, sunlight takes about 8 minutes to reach Earth, and Saturn is less dense than water. 🪐\nWhich fact blew your mind? Type 1, 2 or 3!\nFollow for more.\n#shorts #space #facts",
+   "tags": [
+    "shorts",
+    "space facts",
+    "venus",
+    "saturn",
+    "universe",
+    "science facts",
+    "did you know",
     "animation"
    ]
   }
